@@ -117,8 +117,12 @@ export const CustomThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
+    // Mark as hydrated after component mounts
+    setIsHydrated(true);
+
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
       setIsDarkMode(savedTheme === "dark");
@@ -137,7 +141,8 @@ export const CustomThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
-  const theme = isDarkMode ? darkTheme : lightTheme;
+  // Always use light theme on server and until hydrated to prevent mismatch
+  const theme = isHydrated ? (isDarkMode ? darkTheme : lightTheme) : lightTheme;
 
   return (
     <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
