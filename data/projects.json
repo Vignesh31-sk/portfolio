@@ -2,7 +2,13 @@
   {
     "id": "1",
     "title": "Portfolio Website",
-    "description": "Modern, responsive portfolio website built with Next.js, featuring dark mode, animations, and dynamic content management.",
+    "description": [
+      "Modern, responsive portfolio website built with Next.js and TypeScript",
+      "Implemented dark/light mode toggle with smooth animations",
+      "Dynamic content management system using JSON files",
+      "Integrated Framer Motion for engaging user interactions",
+      "Optimized for performance and accessibility across all devices"
+    ],
     "image": "/projects/portfolio.jpg",
     "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     "category": "Web Development",
@@ -14,7 +20,13 @@
   {
     "id": "2",
     "title": "AI Chat Application",
-    "description": "Intelligent chatbot application using Langchain and OpenAI APIs with context-aware responses and conversation memory.",
+    "description": [
+      "Intelligent chatbot application using Langchain and OpenAI APIs",
+      "Implemented context-aware responses and conversation memory",
+      "Built scalable backend architecture with Django REST framework",
+      "Developed responsive frontend using React with real-time messaging",
+      "Integrated advanced NLP capabilities for enhanced user experience"
+    ],
     "image": "/projects/ai-chat.jpg",
     "techStack": ["Python", "Langchain", "OpenAI", "Django", "React"],
     "category": "AI/ML",
@@ -25,7 +37,14 @@
   {
     "id": "3",
     "title": "E-commerce Backend API",
-    "description": "RESTful API for e-commerce platform with authentication, payment processing, and inventory management.",
+    "description": [
+      "RESTful API for e-commerce platform using Java Spring Boot",
+      "Implemented secure authentication and authorization system",
+      "Developed payment processing integration with multiple gateways",
+      "Built comprehensive inventory management system",
+      "Optimized database queries and implemented caching for performance",
+      "Containerized application using Docker for scalable deployment"
+    ],
     "image": "/projects/ecommerce-api.jpg",
     "techStack": ["Java", "Spring Boot", "MySQL", "Docker"],
     "category": "Backend",
@@ -36,7 +55,14 @@
   {
     "id": "4",
     "title": "Data Analytics Dashboard",
-    "description": "Interactive dashboard for data visualization and analytics with real-time updates and multiple chart types.",
+    "description": [
+      "Interactive dashboard for data visualization and analytics",
+      "Real-time data updates with WebSocket connections",
+      "Multiple chart types including line, bar, pie, and scatter plots",
+      "Advanced filtering and data export capabilities",
+      "Responsive design optimized for desktop and mobile devices",
+      "Integrated with PostgreSQL for efficient data management"
+    ],
     "image": "/projects/dashboard.jpg",
     "techStack": ["Python", "Django", "Chart.js", "PostgreSQL"],
     "category": "Data Analytics",

@@ -6,7 +6,13 @@
     "duration": "June 2024 – Present",
     "startDate": "2024-06",
     "endDate": null,
-    "description": "Working on cutting-edge Gen-AI projects and backend development. Implementing AI solutions using Langchain and developing scalable backend systems for university research projects.",
+    "description": [
+      "Working on cutting-edge Gen-AI projects and backend development",
+      "Implementing AI solutions using Langchain for university research projects",
+      "Developing scalable backend systems with modern technologies",
+      "Contributing to research initiatives in artificial intelligence",
+      "Collaborating with academic teams on innovative AI applications"
+    ],
     "techStack": ["Python", "Langchain", "Django", "Docker", "AI/ML"],
     "location": "Bangalore, India",
     "type": "Internship",
@@ -19,7 +25,14 @@
     "duration": "Dec 2023 – April 2024",
     "startDate": "2023-12",
     "endDate": "2024-04",
-    "description": "Developed robust backend APIs and worked on database optimization. Contributed to the development of scalable web applications and improved system performance by 30%.",
+    "description": [
+      "Developed robust backend APIs using Java and Spring framework",
+      "Worked on database optimization and query performance improvement",
+      "Contributed to the development of scalable web applications",
+      "Improved system performance by 30% through code optimization",
+      "Implemented containerization using Docker for deployment efficiency",
+      "Collaborated with team members using Git for version control"
+    ],
     "techStack": ["Java", "SQL", "Docker", "Git"],
     "location": "Remote",
     "type": "Internship",

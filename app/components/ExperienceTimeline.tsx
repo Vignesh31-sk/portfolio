@@ -32,7 +32,7 @@ interface Experience {
   duration: string;
   startDate: string;
   endDate: string | null;
-  description: string;
+  description: string[];
   techStack: string[];
   location: string;
   type: string;
@@ -451,13 +451,19 @@ const ExperienceTimeline: React.FC = () => {
                                   Role Details
                                 </Typography>
                               </Box>
-                              <Typography
-                                variant="body2"
-                                color="text.secondary"
-                                sx={{ lineHeight: 1.7 }}
-                              >
-                                {experience.description}
-                              </Typography>
+                              <Box component="ul" sx={{ m: 0, pl: 2 }}>
+                                {experience.description.map((point, index) => (
+                                  <Typography
+                                    key={index}
+                                    component="li"
+                                    variant="body2"
+                                    color="text.secondary"
+                                    sx={{ lineHeight: 1.7, mb: 1 }}
+                                  >
+                                    {point}
+                                  </Typography>
+                                ))}
+                              </Box>
                             </Box>
                           </Collapse>
                         </CardContent>

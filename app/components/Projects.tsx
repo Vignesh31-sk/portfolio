@@ -21,7 +21,7 @@ import projectsData from "../../data/projects.json";
 interface Project {
   id: string;
   title: string;
-  description: string;
+  description: string[];
   image: string;
   techStack: string[];
   category: string;
@@ -288,17 +288,26 @@ const Projects: React.FC = () => {
                         {project.title}
                       </Typography>
 
-                      <Typography
-                        variant="body2"
-                        color="text.secondary"
+                      <Box
                         sx={{
                           mb: 2,
-                          lineHeight: 1.6,
                           flex: 1,
                         }}
                       >
-                        {project.description}
-                      </Typography>
+                        <Box component="ul" sx={{ m: 0, pl: 2 }}>
+                          {project.description.map((point, index) => (
+                            <Typography
+                              key={index}
+                              component="li"
+                              variant="body2"
+                              color="text.secondary"
+                              sx={{ lineHeight: 1.6, mb: 0.5 }}
+                            >
+                              {point}
+                            </Typography>
+                          ))}
+                        </Box>
+                      </Box>
 
                       {/* Tech Stack */}
                       <Box sx={{ mb: 3 }}>
