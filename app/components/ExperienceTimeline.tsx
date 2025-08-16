@@ -10,9 +10,10 @@ import {
   Chip,
   Button,
   Collapse,
+  Avatar,
   useTheme,
 } from "@mui/material";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Work,
   CalendarToday,
@@ -20,6 +21,7 @@ import {
   ExpandMore,
   ExpandLess,
   Business,
+  Grade,
 } from "@mui/icons-material";
 import experienceData from "../../data/experience.json";
 
@@ -63,7 +65,7 @@ const ExperienceTimeline: React.FC = () => {
       opacity: 1,
       transition: {
         duration: 0.6,
-        ease: "easeOut",
+        ease: "easeOut" as const,
       },
     },
   };
@@ -132,7 +134,7 @@ const ExperienceTimeline: React.FC = () => {
                 variants={itemVariants}
                 style={{
                   position: "relative",
-                  marginBottom: "3rem",
+                  marginBottom: index === experiences.length - 1 ? 0 : "4rem",
                 }}
               >
                 <Box
@@ -146,27 +148,41 @@ const ExperienceTimeline: React.FC = () => {
                     gap: 4,
                   }}
                 >
-                  {/* Timeline Dot */}
+                  {/* Timeline Dot with Icon */}
                   <Box
                     sx={{
                       position: { xs: "absolute", md: "static" },
-                      left: { xs: "12px", md: "auto" },
+                      left: { xs: "4px", md: "auto" },
                       top: { xs: "20px", md: "auto" },
-                      width: 20,
-                      height: 20,
+                      width: 32,
+                      height: 32,
                       borderRadius: "50%",
-                      backgroundColor: experience.current
-                        ? theme.palette.secondary.main
-                        : theme.palette.primary.main,
-                      border: `4px solid ${theme.palette.background.paper}`,
+                      backgroundColor: theme.palette.background.paper,
+                      border: `4px solid ${
+                        experience.current
+                          ? theme.palette.secondary.main
+                          : theme.palette.primary.main
+                      }`,
                       zIndex: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                       boxShadow: `0 0 0 4px ${
                         experience.current
                           ? theme.palette.secondary.main
                           : theme.palette.primary.main
                       }40`,
                     }}
-                  />
+                  >
+                    <Work
+                      sx={{
+                        fontSize: 16,
+                        color: experience.current
+                          ? theme.palette.secondary.main
+                          : theme.palette.primary.main,
+                      }}
+                    />
+                  </Box>
 
                   {/* Content Card */}
                   <Box sx={{ flex: 1, pl: { xs: 6, md: 0 } }}>
@@ -176,17 +192,25 @@ const ExperienceTimeline: React.FC = () => {
                     >
                       <Card
                         sx={{
-                          maxWidth: { md: "500px" },
+                          maxWidth: { md: "600px" },
                           ml: { md: index % 2 === 0 ? 0 : "auto" },
                           mr: { md: index % 2 === 0 ? "auto" : 0 },
-                          background: `linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 100%)`,
+                          background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
+                          backdropFilter: "blur(10px)",
                           border: `2px solid ${theme.palette.divider}`,
                           borderRadius: 3,
-                          overflow: "visible",
+                          overflow: "hidden",
                           position: "relative",
+                          transition: "all 0.3s ease",
                           "&:hover": {
-                            borderColor: theme.palette.primary.main,
-                            boxShadow: `0 10px 30px ${theme.palette.primary.main}20`,
+                            borderColor: experience.current
+                              ? theme.palette.secondary.main
+                              : theme.palette.primary.main,
+                            boxShadow: `0 20px 40px ${
+                              experience.current
+                                ? theme.palette.secondary.main
+                                : theme.palette.primary.main
+                            }20`,
                           },
                         }}
                       >
@@ -212,49 +236,104 @@ const ExperienceTimeline: React.FC = () => {
                           </Box>
                         )}
 
-                        <CardContent sx={{ p: 3 }}>
+                        <CardContent sx={{ p: 4 }}>
+                          {/* Company Header */}
                           <Box
                             sx={{
                               display: "flex",
                               alignItems: "center",
-                              gap: 1,
-                              mb: 1,
+                              gap: 2,
+                              mb: 2,
                             }}
                           >
-                            <Business color="primary" />
-                            <Typography
-                              variant="h6"
-                              component="h3"
-                              sx={{ fontWeight: 600, color: "text.primary" }}
+                            <Avatar
+                              sx={{
+                                width: 50,
+                                height: 50,
+                                backgroundColor: experience.current
+                                  ? theme.palette.secondary.main
+                                  : theme.palette.primary.main,
+                              }}
                             >
-                              {experience.company}
-                            </Typography>
+                              <Business />
+                            </Avatar>
+                            <Box>
+                              <Typography
+                                variant="h6"
+                                component="h3"
+                                sx={{
+                                  fontWeight: 600,
+                                  color: "text.primary",
+                                  lineHeight: 1.2,
+                                }}
+                              >
+                                {experience.company}
+                              </Typography>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 0.5,
+                                  mt: 0.5,
+                                }}
+                              >
+                                <LocationOn
+                                  fontSize="small"
+                                  color="secondary"
+                                />
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                >
+                                  {experience.location}
+                                </Typography>
+                              </Box>
+                            </Box>
                           </Box>
 
+                          {/* Position Information */}
                           <Typography
                             variant="h5"
                             sx={{
                               fontWeight: 700,
-                              mb: 2,
-                              color: theme.palette.primary.main,
+                              mb: 1,
+                              color: experience.current
+                                ? theme.palette.secondary.main
+                                : theme.palette.primary.main,
+                              lineHeight: 1.3,
                             }}
                           >
                             {experience.position}
                           </Typography>
 
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              fontWeight: 500,
+                              mb: 3,
+                              color: "text.secondary",
+                            }}
+                          >
+                            {experience.type}
+                          </Typography>
+
+                          {/* Details Grid */}
                           <Box
                             sx={{
-                              display: "flex",
-                              flexWrap: "wrap",
+                              display: "grid",
+                              gridTemplateColumns: {
+                                xs: "1fr",
+                                sm: "repeat(1, 1fr)",
+                              },
                               gap: 2,
-                              mb: 2,
+                              mb: 3,
                             }}
                           >
                             <Box
                               sx={{
                                 display: "flex",
                                 alignItems: "center",
-                                gap: 0.5,
+                                gap: 1,
                               }}
                             >
                               <CalendarToday
@@ -268,27 +347,6 @@ const ExperienceTimeline: React.FC = () => {
                                 {experience.duration}
                               </Typography>
                             </Box>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 0.5,
-                              }}
-                            >
-                              <LocationOn fontSize="small" color="secondary" />
-                              <Typography
-                                variant="body2"
-                                color="text.secondary"
-                              >
-                                {experience.location}
-                              </Typography>
-                            </Box>
-                            <Chip
-                              label={experience.type}
-                              size="small"
-                              variant="outlined"
-                              color="primary"
-                            />
                           </Box>
 
                           {/* Tech Stack */}
@@ -308,8 +366,14 @@ const ExperienceTimeline: React.FC = () => {
                                   label={tech}
                                   size="small"
                                   sx={{
-                                    backgroundColor: `${theme.palette.primary.main}15`,
-                                    color: theme.palette.primary.main,
+                                    backgroundColor: `${
+                                      experience.current
+                                        ? theme.palette.secondary.main
+                                        : theme.palette.primary.main
+                                    }15`,
+                                    color: experience.current
+                                      ? theme.palette.secondary.main
+                                      : theme.palette.primary.main,
                                     fontWeight: 500,
                                   }}
                                 />
@@ -327,7 +391,13 @@ const ExperienceTimeline: React.FC = () => {
                                 <ExpandMore />
                               )
                             }
-                            sx={{ textTransform: "none", fontWeight: 600 }}
+                            sx={{
+                              textTransform: "none",
+                              fontWeight: 600,
+                              color: experience.current
+                                ? theme.palette.secondary.main
+                                : theme.palette.primary.main,
+                            }}
                           >
                             {expandedCard === experience.id
                               ? "Show Less"
@@ -339,12 +409,50 @@ const ExperienceTimeline: React.FC = () => {
                             <Box
                               sx={{
                                 mt: 2,
-                                pt: 2,
-                                borderTop: `1px solid ${theme.palette.divider}`,
+                                p: 3,
+                                backgroundColor: `${
+                                  experience.current
+                                    ? theme.palette.secondary.main
+                                    : theme.palette.primary.main
+                                }08`,
+                                borderRadius: 2,
+                                border: `1px solid ${
+                                  experience.current
+                                    ? theme.palette.secondary.main
+                                    : theme.palette.primary.main
+                                }20`,
                               }}
                             >
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 1,
+                                  mb: 1,
+                                }}
+                              >
+                                <Grade
+                                  fontSize="small"
+                                  sx={{
+                                    color: experience.current
+                                      ? theme.palette.secondary.main
+                                      : theme.palette.primary.main,
+                                  }}
+                                />
+                                <Typography
+                                  variant="subtitle2"
+                                  sx={{
+                                    fontWeight: 600,
+                                    color: experience.current
+                                      ? theme.palette.secondary.main
+                                      : theme.palette.primary.main,
+                                  }}
+                                >
+                                  Role Details
+                                </Typography>
+                              </Box>
                               <Typography
-                                variant="body1"
+                                variant="body2"
                                 color="text.secondary"
                                 sx={{ lineHeight: 1.7 }}
                               >
