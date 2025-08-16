@@ -8,7 +8,7 @@
     "location": "Bangalore, India",
     "grade": "8.5 CGPA",
     "description": "Specialized in software engineering, data structures, algorithms, and modern web technologies.",
-    "logo": "/education/reva-logo.png"
+    "logo": "https://revaeduin.s3.ap-south-1.amazonaws.com/assets/frontend/images/logo-icon.png"
   },
   {
     "id": "2",
@@ -19,6 +19,6 @@
     "location": "Bangalore, India",
     "grade": "92%",
     "description": "Focused on Physics, Chemistry, Mathematics, and Computer Science.",
-    "logo": "/education/newhorizon-logo.png"
+    "logo": "https://nhpuc.in/wp-content/uploads/2024/01/Logo-05-nhpuc.png"
   }
 ]

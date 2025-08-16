@@ -42,7 +42,9 @@ interface SkillsData {
   frameworks: Skill[];
 }
 
-const iconMap: { [key: string]: React.ComponentType<any> } = {
+const iconMap: {
+  [key: string]: React.ComponentType<{ size?: number; color?: string }>;
+} = {
   SiJavascript,
   SiTypescript,
   SiPython,
@@ -199,7 +201,7 @@ const Skills: React.FC = () => {
                 gap: 3,
               }}
             >
-              {getSkillsToShow().map((skill, index) => {
+              {getSkillsToShow().map((skill) => {
                 const IconComponent = iconMap[skill.icon];
 
                 return (
@@ -290,9 +292,9 @@ const Skills: React.FC = () => {
               🚀 Always Learning & Growing
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              I'm constantly exploring new technologies and improving my skills.
-              Currently diving deeper into Gen-AI and cloud technologies to
-              build more innovative solutions.
+              I&apos;m constantly exploring new technologies and improving my
+              skills. Currently diving deeper into Gen-AI and cloud technologies
+              to build more innovative solutions.
             </Typography>
           </Box>
         </motion.div>

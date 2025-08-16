@@ -372,9 +372,9 @@ const Education: React.FC = () => {
               📚 Continuous Learning
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-              My educational journey doesn't stop here. I'm constantly learning
-              new technologies, taking online courses, and staying updated with
-              the latest industry trends.
+              My educational journey doesn&apos;t stop here. I&apos;m constantly
+              learning new technologies, taking online courses, and staying
+              updated with the latest industry trends.
             </Typography>
 
             {/* Quick Stats */}

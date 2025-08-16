@@ -15,13 +15,7 @@ import {
   Badge,
 } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  EmojiEvents,
-  School,
-  Star,
-  Visibility,
-  Award,
-} from "@mui/icons-material";
+import { EmojiEvents, School, Star, Visibility } from "@mui/icons-material";
 import achievementsData from "../../data/achievements.json";
 
 interface Achievement {
@@ -192,7 +186,7 @@ const Achievements: React.FC = () => {
                 gap: 4,
               }}
             >
-              {getFilteredAchievements().map((achievement, index) => (
+              {getFilteredAchievements().map((achievement) => (
                 <motion.div
                   key={`${achievement.id}-${activeFilter}`}
                   variants={itemVariants}

@@ -5,7 +5,7 @@
     "category": "Hackathon",
     "year": "2024",
     "description": "Participated in Unfold 2024 hackathon focusing on blockchain technology solutions.",
-    "image": "/achievements/unfold2024.jpg",
+    "image": "https://assets.devfolio.co/hackathons/beea3a652dd04c86b1890bd76bca5451/assets/cover/856.jpeg",
     "type": "achievement"
   },
   {
@@ -14,7 +14,7 @@
     "category": "Hackathon",
     "year": "2024",
     "description": "Competed in IEEE R10 Hackathon with a focus on biomedical technology innovations.",
-    "image": "/achievements/ieee-r10.jpg",
+    "image": "https://brand-experience.ieee.org/download/ieee-mb-blue-jpg/?wpdmdl=1946",
     "type": "achievement"
   },
   {
@@ -23,7 +23,7 @@
     "category": "Programming",
     "year": "2023",
     "description": "Successfully completed NPTEL Java Programming course with excellent grade.",
-    "image": "/certifications/nptel-java.jpg",
+    "image": "https://internalapp.nptel.ac.in/B2C/exam_form/images/logo.png",
     "issuer": "NPTEL",
     "credentialId": "NPTEL23CS001",
     "type": "certification"
@@ -34,7 +34,7 @@
     "category": "Programming",
     "year": "2023",
     "description": "Completed NPTEL C Programming course demonstrating strong foundational programming skills.",
-    "image": "/certifications/nptel-c.jpg",
+    "image": "https://internalapp.nptel.ac.in/B2C/exam_form/images/logo.png",
     "issuer": "NPTEL",
     "credentialId": "NPTEL23CS002",
     "type": "certification"

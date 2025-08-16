@@ -16,7 +16,6 @@ import {
   CalendarToday,
   TrendingUp,
   Code,
-  Computer,
   Build,
 } from "@mui/icons-material";
 import extracurricularsData from "../../data/extracurriculars.json";
@@ -133,7 +132,7 @@ const Extracurriculars: React.FC = () => {
               mb: 8,
             }}
           >
-            {extracurriculars.map((activity, index) => (
+            {extracurriculars.map((activity) => (
               <motion.div
                 key={activity.id}
                 variants={itemVariants}
@@ -321,7 +320,7 @@ const Extracurriculars: React.FC = () => {
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
               Through my involvement in various technical communities and clubs,
-              I've developed strong leadership skills and contributed to
+              I&apos;ve developed strong leadership skills and contributed to
               fostering a collaborative learning environment.
             </Typography>
 

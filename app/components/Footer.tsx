@@ -143,11 +143,11 @@ const Footer: React.FC = () => {
             {/* Contact & Social */}
             <Box>
               <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-                Let's Connect
+                Let&apos;s Connect
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-                I'm always open to discussing new opportunities and interesting
-                projects.
+                I&apos;m always open to discussing new opportunities and
+                interesting projects.
               </Typography>
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
                 {socialLinks.map((link) => (

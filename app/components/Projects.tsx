@@ -49,16 +49,12 @@ const Projects: React.FC = () => {
   const theme = useTheme();
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
-  const [projects, setProjects] = useState<Project[]>(
-    projectsData as Project[]
-  );
+  const [projects] = useState<Project[]>(projectsData as Project[]);
   const [githubRepos, setGithubRepos] = useState<GitHubRepo[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
 
   // Fetch GitHub repositories
   useEffect(() => {
     const fetchGitHubRepos = async () => {
-      setIsLoading(true);
       try {
         const response = await fetch(
           "https://api.github.com/users/Vignesh31-sk/repos?sort=updated&per_page=6"
@@ -69,8 +65,6 @@ const Projects: React.FC = () => {
         }
       } catch (error) {
         console.error("Error fetching GitHub repos:", error);
-      } finally {
-        setIsLoading(false);
       }
     };
 

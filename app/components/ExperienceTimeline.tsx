@@ -100,8 +100,8 @@ const ExperienceTimeline: React.FC = () => {
             color="text.secondary"
             sx={{ mb: 8, maxWidth: "600px", mx: "auto" }}
           >
-            My journey through various roles and the impact I've made in each
-            position
+            My journey through various roles and the impact I&apos;ve made in
+            each position
           </Typography>
         </motion.div>
 
@@ -497,8 +497,8 @@ const ExperienceTimeline: React.FC = () => {
               💼 Ready for New Opportunities
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              I'm always open to discussing new opportunities and exciting
-              projects. Let's connect and see how we can work together!
+              I&apos;m always open to discussing new opportunities and exciting
+              projects. Let&apos;s connect and see how we can work together!
             </Typography>
           </Box>
         </motion.div>
