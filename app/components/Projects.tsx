@@ -204,21 +204,33 @@ const Projects: React.FC = () => {
                 <motion.div
                   key={`${project.id}-${activeFilter}`}
                   variants={itemVariants}
-                  whileHover={{ y: -10 }}
-                  transition={{ type: "spring", stiffness: 300 }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
                   <Card
                     sx={{
                       height: "100%",
-                      background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
-                      backdropFilter: "blur(10px)",
-                      border: `1px solid ${theme.palette.divider}`,
-                      borderRadius: 3,
+                      background:
+                        theme.palette.mode === "dark"
+                          ? "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)"
+                          : "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+                      backdropFilter: "blur(20px)",
+                      border: `1px solid ${
+                        theme.palette.mode === "dark" ? "#2d3748" : "#e2e8f0"
+                      }`,
+                      borderRadius: 4,
                       overflow: "hidden",
-                      transition: "all 0.3s ease",
+                      transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
                       position: "relative",
+                      boxShadow:
+                        theme.palette.mode === "dark"
+                          ? "0 10px 30px rgba(0, 0, 0, 0.3)"
+                          : "0 10px 30px rgba(0, 0, 0, 0.1)",
                       "&:hover": {
-                        boxShadow: `0 20px 40px ${theme.palette.primary.main}20`,
+                        boxShadow:
+                          theme.palette.mode === "dark"
+                            ? `0 25px 50px rgba(14, 165, 233, 0.15), 0 0 0 1px ${theme.palette.primary.main}40`
+                            : `0 25px 50px rgba(14, 165, 233, 0.15), 0 0 0 1px ${theme.palette.primary.main}40`,
                         borderColor: theme.palette.primary.main,
                       },
                     }}
@@ -227,152 +239,249 @@ const Projects: React.FC = () => {
                       <Box
                         sx={{
                           position: "absolute",
-                          top: 16,
-                          right: 16,
-                          zIndex: 2,
+                          top: 20,
+                          right: 20,
+                          zIndex: 3,
                         }}
                       >
                         <Chip
-                          icon={<Star />}
-                          label="Featured"
-                          color="secondary"
-                          size="small"
-                          sx={{ fontWeight: 600 }}
+                          label="Featured Project"
+                          sx={{
+                            background:
+                              "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                            color: "white",
+                            fontWeight: 600,
+                            fontSize: "0.75rem",
+                            border: "none",
+                            "& .MuiChip-label": {
+                              px: 2,
+                            },
+                          }}
                         />
                       </Box>
                     )}
 
-                    <CardMedia
-                      component="div"
+                    {/* Project Image/Preview */}
+                    <Box
                       sx={{
-                        height: 200,
-                        backgroundColor: theme.palette.grey[200],
-                        backgroundImage: `url(${project.image})`,
+                        height: 280,
+                        position: "relative",
+                        overflow: "hidden",
+                        background:
+                          theme.palette.mode === "dark"
+                            ? "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)"
+                            : "linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)",
+                        backgroundImage: project.image
+                          ? `url(${project.image})`
+                          : "none",
                         backgroundSize: "cover",
                         backgroundPosition: "center",
-                        position: "relative",
-                        "&::after": {
+                        backgroundRepeat: "no-repeat",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        "&::before": {
                           content: '""',
                           position: "absolute",
                           top: 0,
                           left: 0,
                           right: 0,
                           bottom: 0,
-                          background: `linear-gradient(45deg, ${theme.palette.primary.main}20, ${theme.palette.secondary.main}20)`,
-                          opacity: 0,
+                          background: project.image
+                            ? `linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%)`
+                            : `linear-gradient(135deg, ${theme.palette.primary.main}10, ${theme.palette.secondary.main}10)`,
+                          opacity: project.image ? 0.8 : 0,
                           transition: "opacity 0.3s ease",
                         },
-                        "&:hover::after": {
-                          opacity: 1,
+                        "&:hover::before": {
+                          opacity: project.image ? 0.9 : 1,
                         },
                       }}
-                    />
+                    >
+                      {/* Project Title Overlay */}
+                      <Box
+                        sx={{
+                          textAlign: "center",
+                          p: 4,
+                          position: "relative",
+                          zIndex: 2,
+                          background: project.image
+                            ? "rgba(0, 0, 0, 0.3)"
+                            : "transparent",
+                          borderRadius: project.image ? 2 : 0,
+                          backdropFilter: project.image ? "blur(10px)" : "none",
+                        }}
+                      >
+                        <Typography
+                          variant="h3"
+                          sx={{
+                            fontWeight: 700,
+                            fontSize: { xs: "2rem", md: "2.5rem" },
+                            background: project.image
+                              ? "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)"
+                              : theme.palette.mode === "dark"
+                              ? "linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%)"
+                              : "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)",
+                            backgroundClip: "text",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            mb: 1,
+                            letterSpacing: "-0.02em",
+                            textShadow: project.image
+                              ? "0 2px 4px rgba(0,0,0,0.3)"
+                              : "none",
+                          }}
+                        >
+                          {project.title}
+                        </Typography>
+                        <Typography
+                          variant="subtitle1"
+                          sx={{
+                            color: project.image
+                              ? "rgba(255, 255, 255, 0.9)"
+                              : "text.secondary",
+                            fontSize: "0.95rem",
+                            fontWeight: 500,
+                            opacity: 0.9,
+                            textShadow: project.image
+                              ? "0 1px 2px rgba(0,0,0,0.5)"
+                              : "none",
+                          }}
+                        >
+                          {project.description[0]}
+                        </Typography>
+                      </Box>
+
+                      {/* Decorative Elements - Only show when no image */}
+                      {!project.image && (
+                        <>
+                          <Box
+                            sx={{
+                              position: "absolute",
+                              top: 20,
+                              left: 20,
+                              width: 60,
+                              height: 60,
+                              borderRadius: "50%",
+                              background: `linear-gradient(135deg, ${theme.palette.primary.main}20, ${theme.palette.secondary.main}20)`,
+                              opacity: 0.3,
+                            }}
+                          />
+                          <Box
+                            sx={{
+                              position: "absolute",
+                              bottom: 20,
+                              right: 20,
+                              width: 40,
+                              height: 40,
+                              borderRadius: "50%",
+                              background: `linear-gradient(135deg, ${theme.palette.secondary.main}20, ${theme.palette.primary.main}20)`,
+                              opacity: 0.3,
+                            }}
+                          />
+                        </>
+                      )}
+                    </Box>
 
                     <CardContent
                       sx={{
-                        p: 3,
-                        height: "calc(100% - 200px)",
+                        p: 4,
+                        height: "calc(100% - 280px)",
                         display: "flex",
                         flexDirection: "column",
                       }}
                     >
-                      <Typography
-                        variant="h6"
-                        component="h3"
-                        sx={{
-                          fontWeight: 600,
-                          mb: 1,
-                          color: "text.primary",
-                        }}
-                      >
-                        {project.title}
-                      </Typography>
-
-                      <Box
-                        sx={{
-                          mb: 2,
-                          flex: 1,
-                        }}
-                      >
-                        <Box component="ul" sx={{ m: 0, pl: 2 }}>
-                          {project.description.map((point, index) => (
-                            <Typography
-                              key={index}
-                              component="li"
-                              variant="body2"
-                              color="text.secondary"
-                              sx={{ lineHeight: 1.6, mb: 0.5 }}
-                            >
-                              {point}
-                            </Typography>
-                          ))}
-                        </Box>
+                      {/* Project Details */}
+                      <Box sx={{ mb: 3 }}>
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{
+                            lineHeight: 1.7,
+                            fontSize: "0.9rem",
+                          }}
+                        >
+                          {project.description.slice(1, 3).join(". ")}.
+                        </Typography>
                       </Box>
 
                       {/* Tech Stack */}
-                      <Box sx={{ mb: 3 }}>
+                      <Box sx={{ mb: 4 }}>
                         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                          {project.techStack.slice(0, 3).map((tech) => (
+                          {project.techStack.map((tech) => (
                             <Chip
                               key={tech}
                               label={tech}
                               size="small"
                               sx={{
-                                backgroundColor: `${theme.palette.primary.main}15`,
+                                backgroundColor:
+                                  theme.palette.mode === "dark"
+                                    ? `${theme.palette.primary.main}15`
+                                    : `${theme.palette.primary.main}08`,
                                 color: theme.palette.primary.main,
-                                fontWeight: 500,
-                                fontSize: "0.7rem",
+                                fontWeight: 600,
+                                fontSize: "0.75rem",
+                                border: `1px solid ${theme.palette.primary.main}20`,
+                                "&:hover": {
+                                  backgroundColor: `${theme.palette.primary.main}25`,
+                                  transform: "translateY(-1px)",
+                                },
+                                transition: "all 0.2s ease",
                               }}
                             />
                           ))}
-                          {project.techStack.length > 3 && (
-                            <Chip
-                              label={`+${project.techStack.length - 3}`}
-                              size="small"
-                              variant="outlined"
-                              sx={{ fontSize: "0.7rem" }}
-                            />
-                          )}
                         </Box>
                       </Box>
 
                       {/* Action Buttons */}
-                      <Box sx={{ display: "flex", gap: 1, mt: "auto" }}>
+                      <Box sx={{ display: "flex", gap: 2, mt: "auto" }}>
                         {project.githubUrl && (
-                          <Button
-                            variant="outlined"
-                            size="small"
-                            startIcon={<GitHub />}
+                          <IconButton
                             component="a"
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{
-                              flex: 1,
-                              textTransform: "none",
-                              fontWeight: 600,
+                              backgroundColor:
+                                theme.palette.mode === "dark"
+                                  ? "#374151"
+                                  : "#f3f4f6",
+                              color: "text.primary",
+                              "&:hover": {
+                                backgroundColor: theme.palette.primary.main,
+                                color: "white",
+                                transform: "translateY(-2px)",
+                              },
+                              transition: "all 0.2s ease",
+                              p: 1.5,
                             }}
                           >
-                            Code
-                          </Button>
+                            <GitHub />
+                          </IconButton>
                         )}
                         {project.liveUrl && (
-                          <Button
-                            variant="contained"
-                            size="small"
-                            startIcon={<Launch />}
+                          <IconButton
                             component="a"
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{
-                              flex: 1,
-                              textTransform: "none",
-                              fontWeight: 600,
+                              backgroundColor:
+                                theme.palette.mode === "dark"
+                                  ? "#374151"
+                                  : "#f3f4f6",
+                              color: "text.primary",
+                              "&:hover": {
+                                backgroundColor: theme.palette.secondary.main,
+                                color: "white",
+                                transform: "translateY(-2px)",
+                              },
+                              transition: "all 0.2s ease",
+                              p: 1.5,
                             }}
                           >
-                            Live Demo
-                          </Button>
+                            <Launch />
+                          </IconButton>
                         )}
                       </Box>
                     </CardContent>

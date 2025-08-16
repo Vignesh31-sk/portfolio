@@ -9,7 +9,7 @@
       "Integrated Framer Motion for engaging user interactions",
       "Optimized for performance and accessibility across all devices"
     ],
-    "image": "/projects/portfolio.jpg",
+    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=portfolio",
     "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     "category": "Web Development",
     "year": "2025",
@@ -27,7 +27,7 @@
       "Developed responsive frontend using React with real-time messaging",
       "Integrated advanced NLP capabilities for enhanced user experience"
     ],
-    "image": "/projects/ai-chat.jpg",
+    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=ai-chat",
     "techStack": ["Python", "Langchain", "OpenAI", "Django", "React"],
     "category": "AI/ML",
     "year": "2024",
@@ -45,7 +45,7 @@
       "Optimized database queries and implemented caching for performance",
       "Containerized application using Docker for scalable deployment"
     ],
-    "image": "/projects/ecommerce-api.jpg",
+    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=ecommerce",
     "techStack": ["Java", "Spring Boot", "MySQL", "Docker"],
     "category": "Backend",
     "year": "2024",
@@ -63,7 +63,7 @@
       "Responsive design optimized for desktop and mobile devices",
       "Integrated with PostgreSQL for efficient data management"
     ],
-    "image": "/projects/dashboard.jpg",
+    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=dashboard",
     "techStack": ["Python", "Django", "Chart.js", "PostgreSQL"],
     "category": "Data Analytics",
     "year": "2023",
