@@ -7,7 +7,6 @@ import {
   Typography,
   Card,
   CardContent,
-  CardMedia,
   Button,
   ButtonGroup,
   Chip,
@@ -15,20 +14,25 @@ import {
   useTheme,
 } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
-import { GitHub, Launch, Code, Star, Visibility } from "@mui/icons-material";
+import {
+  GitHub,
+  Launch,
+  ArrowBackIos,
+  ArrowForwardIos,
+  FiberManualRecord,
+  FiberManualRecordOutlined,
+} from "@mui/icons-material";
 import projectsData from "../../data/projects.json";
 
 interface Project {
   id: string;
   title: string;
   description: string[];
-  image: string;
-  techStack: string[];
   category: string;
-  year: string;
-  githubUrl?: string;
+  techStack: string[];
+  image: string;
+  githubUrl: string;
   liveUrl?: string;
-  featured: boolean;
 }
 
 interface GitHubRepo {
@@ -44,6 +48,7 @@ interface GitHubRepo {
 const Projects: React.FC = () => {
   const theme = useTheme();
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   const [projects, setProjects] = useState<Project[]>(
     projectsData as Project[]
   );
@@ -84,25 +89,46 @@ const Projects: React.FC = () => {
     return projects.filter((project) => project.category === activeFilter);
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
+  const filteredProjects = getFilteredProjects();
+
+  // Reset current index when filter changes
+  useEffect(() => {
+    setCurrentProjectIndex(0);
+  }, [activeFilter]);
+
+  // Carousel navigation functions
+  const nextProject = () => {
+    setCurrentProjectIndex((prev) =>
+      prev === filteredProjects.length - 1 ? 0 : prev + 1
+    );
   };
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
+  const prevProject = () => {
+    setCurrentProjectIndex((prev) =>
+      prev === 0 ? filteredProjects.length - 1 : prev - 1
+    );
+  };
+
+  const goToProject = (index: number) => {
+    setCurrentProjectIndex(index);
+  };
+
+  // Animation variants for carousel
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
       opacity: 1,
-      transition: {
-        duration: 0.5,
-      },
     },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
   };
 
   return (
@@ -133,14 +159,13 @@ const Projects: React.FC = () => {
             variant="h6"
             align="center"
             color="text.secondary"
-            sx={{ mb: 6, maxWidth: "600px", mx: "auto" }}
+            sx={{ mb: 6, maxWidth: 600, mx: "auto" }}
           >
-            A showcase of my recent work and personal projects that demonstrate
-            my skills and passion for development
+            Explore my latest work and contributions
           </Typography>
         </motion.div>
 
-        {/* Filter Buttons */}
+        {/* Category Filter */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -148,12 +173,8 @@ const Projects: React.FC = () => {
           viewport={{ once: true }}
         >
           <Box sx={{ display: "flex", justifyContent: "center", mb: 6 }}>
-            <ButtonGroup
-              variant="outlined"
-              size="large"
-              sx={{ flexWrap: "wrap" }}
-            >
-              {categories.map((category, index) => (
+            <ButtonGroup variant="outlined" sx={{ borderRadius: 3 }}>
+              {categories.map((category) => (
                 <Button
                   key={category}
                   onClick={() => setActiveFilter(category)}
@@ -162,335 +183,348 @@ const Projects: React.FC = () => {
                     px: 3,
                     py: 1,
                     textTransform: "capitalize",
-                    fontWeight: 600,
-                    borderRadius:
-                      index === 0
-                        ? "20px 0 0 20px"
-                        : index === categories.length - 1
-                        ? "0 20px 20px 0"
-                        : "0",
-                    minWidth: "120px",
+                    borderRadius: "0 !important",
+                    "&:first-of-type": {
+                      borderRadius: "24px 0 0 24px !important",
+                    },
+                    "&:last-of-type": {
+                      borderRadius: "0 24px 24px 0 !important",
+                    },
                   }}
                 >
-                  {category === "all" ? "All Projects" : category}
+                  {category}
                 </Button>
               ))}
             </ButtonGroup>
           </Box>
         </motion.div>
 
-        {/* Projects Grid */}
-        <AnimatePresence mode="wait">
+        {/* Projects Carousel */}
+        {filteredProjects.length > 0 && (
           <motion.div
-            key={activeFilter}
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: {
-                  xs: "1fr",
-                  md: "repeat(2, 1fr)",
-                  lg: "repeat(3, 1fr)",
-                },
-                gap: 4,
-                mb: 8,
-              }}
-            >
-              {getFilteredProjects().map((project) => (
+            <Box sx={{ position: "relative", mb: 8 }}>
+              {/* Desktop Navigation Arrows */}
+              <IconButton
+                onClick={prevProject}
+                sx={{
+                  position: "absolute",
+                  left: { xs: -20, lg: -60 },
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  zIndex: 2,
+                  bgcolor: theme.palette.background.paper,
+                  border: `1px solid ${theme.palette.divider}`,
+                  display: { xs: "none", lg: "flex" },
+                  "&:hover": {
+                    bgcolor: theme.palette.primary.main,
+                    color: "white",
+                  },
+                }}
+              >
+                <ArrowBackIos />
+              </IconButton>
+
+              <IconButton
+                onClick={nextProject}
+                sx={{
+                  position: "absolute",
+                  right: { xs: -20, lg: -60 },
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  zIndex: 2,
+                  bgcolor: theme.palette.background.paper,
+                  border: `1px solid ${theme.palette.divider}`,
+                  display: { xs: "none", lg: "flex" },
+                  "&:hover": {
+                    bgcolor: theme.palette.primary.main,
+                    color: "white",
+                  },
+                }}
+              >
+                <ArrowForwardIos />
+              </IconButton>
+
+              {/* Carousel Content */}
+              <AnimatePresence mode="wait" custom={1}>
                 <motion.div
-                  key={`${project.id}-${activeFilter}`}
-                  variants={itemVariants}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  key={currentProjectIndex}
+                  custom={1}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{
+                    x: { type: "spring", stiffness: 300, damping: 30 },
+                    opacity: { duration: 0.2 },
+                  }}
                 >
                   <Card
                     sx={{
-                      height: "100%",
-                      background:
-                        theme.palette.mode === "dark"
-                          ? "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)"
-                          : "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
-                      backdropFilter: "blur(20px)",
-                      border: `1px solid ${
-                        theme.palette.mode === "dark" ? "#2d3748" : "#e2e8f0"
-                      }`,
-                      borderRadius: 4,
+                      height: { xs: "auto", lg: 500 },
+                      background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
+                      backdropFilter: "blur(10px)",
+                      border: `1px solid ${theme.palette.divider}`,
+                      borderRadius: 3,
                       overflow: "hidden",
-                      transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                      position: "relative",
-                      boxShadow:
-                        theme.palette.mode === "dark"
-                          ? "0 10px 30px rgba(0, 0, 0, 0.3)"
-                          : "0 10px 30px rgba(0, 0, 0, 0.1)",
-                      "&:hover": {
-                        boxShadow:
-                          theme.palette.mode === "dark"
-                            ? `0 25px 50px rgba(14, 165, 233, 0.15), 0 0 0 1px ${theme.palette.primary.main}40`
-                            : `0 25px 50px rgba(14, 165, 233, 0.15), 0 0 0 1px ${theme.palette.primary.main}40`,
-                        borderColor: theme.palette.primary.main,
-                      },
+                      display: "flex",
+                      flexDirection: { xs: "column", lg: "row" },
                     }}
                   >
-                    {project.featured && (
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          top: 20,
-                          right: 20,
-                          zIndex: 3,
-                        }}
-                      >
-                        <Chip
-                          label="Featured Project"
-                          sx={{
-                            background:
-                              "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                            color: "white",
-                            fontWeight: 600,
-                            fontSize: "0.75rem",
-                            border: "none",
-                            "& .MuiChip-label": {
-                              px: 2,
-                            },
-                          }}
-                        />
-                      </Box>
-                    )}
-
-                    {/* Project Image/Preview */}
+                    {/* Project Image */}
                     <Box
                       sx={{
-                        height: 280,
+                        width: { xs: "100%", lg: "45%" },
+                        height: { xs: 250, lg: "100%" },
                         position: "relative",
                         overflow: "hidden",
-                        background:
-                          theme.palette.mode === "dark"
-                            ? "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)"
-                            : "linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)",
-                        backgroundImage: project.image
-                          ? `url(${project.image})`
-                          : "none",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        backgroundRepeat: "no-repeat",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        "&::before": {
-                          content: '""',
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          background: project.image
-                            ? `linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%)`
-                            : `linear-gradient(135deg, ${theme.palette.primary.main}10, ${theme.palette.secondary.main}10)`,
-                          opacity: project.image ? 0.8 : 0,
-                          transition: "opacity 0.3s ease",
-                        },
-                        "&:hover::before": {
-                          opacity: project.image ? 0.9 : 1,
-                        },
                       }}
                     >
-                      {/* Project Title Overlay */}
                       <Box
+                        component="img"
+                        src={filteredProjects[currentProjectIndex].image}
+                        alt={filteredProjects[currentProjectIndex].title}
                         sx={{
-                          textAlign: "center",
-                          p: 4,
-                          position: "relative",
-                          zIndex: 2,
-                          background: project.image
-                            ? "rgba(0, 0, 0, 0.3)"
-                            : "transparent",
-                          borderRadius: project.image ? 2 : 0,
-                          backdropFilter: project.image ? "blur(10px)" : "none",
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          transition: "transform 0.3s ease",
+                          "&:hover": {
+                            transform: "scale(1.05)",
+                          },
                         }}
-                      >
-                        <Typography
-                          variant="h3"
-                          sx={{
-                            fontWeight: 700,
-                            fontSize: { xs: "2rem", md: "2.5rem" },
-                            background: project.image
-                              ? "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)"
-                              : theme.palette.mode === "dark"
-                              ? "linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%)"
-                              : "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)",
-                            backgroundClip: "text",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent",
-                            mb: 1,
-                            letterSpacing: "-0.02em",
-                            textShadow: project.image
-                              ? "0 2px 4px rgba(0,0,0,0.3)"
-                              : "none",
-                          }}
-                        >
-                          {project.title}
-                        </Typography>
-                        <Typography
-                          variant="subtitle1"
-                          sx={{
-                            color: project.image
-                              ? "rgba(255, 255, 255, 0.9)"
-                              : "text.secondary",
-                            fontSize: "0.95rem",
-                            fontWeight: 500,
-                            opacity: 0.9,
-                            textShadow: project.image
-                              ? "0 1px 2px rgba(0,0,0,0.5)"
-                              : "none",
-                          }}
-                        >
-                          {project.description[0]}
-                        </Typography>
-                      </Box>
-
-                      {/* Decorative Elements - Only show when no image */}
-                      {!project.image && (
-                        <>
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              top: 20,
-                              left: 20,
-                              width: 60,
-                              height: 60,
-                              borderRadius: "50%",
-                              background: `linear-gradient(135deg, ${theme.palette.primary.main}20, ${theme.palette.secondary.main}20)`,
-                              opacity: 0.3,
-                            }}
-                          />
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              bottom: 20,
-                              right: 20,
-                              width: 40,
-                              height: 40,
-                              borderRadius: "50%",
-                              background: `linear-gradient(135deg, ${theme.palette.secondary.main}20, ${theme.palette.primary.main}20)`,
-                              opacity: 0.3,
-                            }}
-                          />
-                        </>
-                      )}
+                      />
                     </Box>
 
-                    <CardContent
+                    {/* Project Content */}
+                    <Box
                       sx={{
-                        p: 4,
-                        height: "calc(100% - 280px)",
+                        width: { xs: "100%", lg: "55%" },
                         display: "flex",
                         flexDirection: "column",
                       }}
                     >
-                      {/* Project Details */}
-                      <Box sx={{ mb: 3 }}>
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
+                      <CardContent
+                        sx={{
+                          flex: 1,
+                          p: 4,
+                          display: "flex",
+                          flexDirection: "column",
+                        }}
+                      >
+                        <Box
                           sx={{
-                            lineHeight: 1.7,
-                            fontSize: "0.9rem",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            mb: 2,
                           }}
                         >
-                          {project.description.slice(1, 3).join(". ")}.
-                        </Typography>
-                      </Box>
-
-                      {/* Tech Stack */}
-                      <Box sx={{ mb: 4 }}>
-                        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                          {project.techStack.map((tech) => (
-                            <Chip
-                              key={tech}
-                              label={tech}
-                              size="small"
-                              sx={{
-                                backgroundColor:
-                                  theme.palette.mode === "dark"
-                                    ? `${theme.palette.primary.main}15`
-                                    : `${theme.palette.primary.main}08`,
-                                color: theme.palette.primary.main,
-                                fontWeight: 600,
-                                fontSize: "0.75rem",
-                                border: `1px solid ${theme.palette.primary.main}20`,
-                                "&:hover": {
-                                  backgroundColor: `${theme.palette.primary.main}25`,
-                                  transform: "translateY(-1px)",
-                                },
-                                transition: "all 0.2s ease",
-                              }}
-                            />
-                          ))}
+                          <Typography
+                            variant="h4"
+                            component="h3"
+                            sx={{
+                              fontWeight: 700,
+                              color: "text.primary",
+                              flex: 1,
+                            }}
+                          >
+                            {filteredProjects[currentProjectIndex].title}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              bgcolor: theme.palette.primary.main + "20",
+                              color: theme.palette.primary.main,
+                              px: 2,
+                              py: 0.5,
+                              borderRadius: 2,
+                              fontWeight: 600,
+                              textTransform: "uppercase",
+                            }}
+                          >
+                            {filteredProjects[currentProjectIndex].category}
+                          </Typography>
                         </Box>
-                      </Box>
 
-                      {/* Action Buttons */}
-                      <Box sx={{ display: "flex", gap: 2, mt: "auto" }}>
-                        {project.githubUrl && (
-                          <IconButton
+                        <Typography
+                          variant="h6"
+                          sx={{
+                            mb: 3,
+                            fontWeight: 500,
+                            color: "text.secondary",
+                          }}
+                        >
+                          Project Overview
+                        </Typography>
+
+                        <Box sx={{ mb: 4, flex: 1 }}>
+                          <Typography
+                            variant="body1"
+                            color="text.secondary"
+                            sx={{
+                              mb: 2,
+                              lineHeight: 1.7,
+                              fontWeight: 500,
+                            }}
+                          >
+                            Key Features:
+                          </Typography>
+                          <Box component="ul" sx={{ m: 0, pl: 2 }}>
+                            {filteredProjects[
+                              currentProjectIndex
+                            ].description.map((point, index) => (
+                              <Typography
+                                key={index}
+                                component="li"
+                                variant="body2"
+                                color="text.secondary"
+                                sx={{ mb: 1, lineHeight: 1.6 }}
+                              >
+                                {point}
+                              </Typography>
+                            ))}
+                          </Box>
+                        </Box>
+
+                        {/* Technologies */}
+                        <Box sx={{ mb: 4 }}>
+                          <Box
+                            sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
+                          >
+                            {filteredProjects[
+                              currentProjectIndex
+                            ].techStack.map((tech, index) => (
+                              <Chip
+                                key={index}
+                                label={tech}
+                                size="small"
+                                sx={{
+                                  backgroundColor: `${theme.palette.secondary.main}15`,
+                                  color: theme.palette.secondary.main,
+                                  fontWeight: 500,
+                                  border: `1px solid ${theme.palette.secondary.main}30`,
+                                  "&:hover": {
+                                    backgroundColor: `${theme.palette.secondary.main}25`,
+                                  },
+                                }}
+                              />
+                            ))}
+                          </Box>
+                        </Box>
+
+                        {/* Action Buttons */}
+                        <Box sx={{ display: "flex", gap: 2, mt: "auto" }}>
+                          <Button
+                            variant="contained"
+                            startIcon={<GitHub />}
                             component="a"
-                            href={project.githubUrl}
+                            href={
+                              filteredProjects[currentProjectIndex].githubUrl
+                            }
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{
-                              backgroundColor:
-                                theme.palette.mode === "dark"
-                                  ? "#374151"
-                                  : "#f3f4f6",
-                              color: "text.primary",
-                              "&:hover": {
-                                backgroundColor: theme.palette.primary.main,
-                                color: "white",
-                                transform: "translateY(-2px)",
-                              },
-                              transition: "all 0.2s ease",
-                              p: 1.5,
+                              borderRadius: 2,
+                              textTransform: "none",
+                              fontWeight: 600,
+                              px: 3,
+                              py: 1.5,
                             }}
                           >
-                            <GitHub />
-                          </IconButton>
-                        )}
-                        {project.liveUrl && (
-                          <IconButton
-                            component="a"
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            sx={{
-                              backgroundColor:
-                                theme.palette.mode === "dark"
-                                  ? "#374151"
-                                  : "#f3f4f6",
-                              color: "text.primary",
-                              "&:hover": {
-                                backgroundColor: theme.palette.secondary.main,
-                                color: "white",
-                                transform: "translateY(-2px)",
-                              },
-                              transition: "all 0.2s ease",
-                              p: 1.5,
-                            }}
-                          >
-                            <Launch />
-                          </IconButton>
-                        )}
-                      </Box>
-                    </CardContent>
+                            View Code
+                          </Button>
+                          {filteredProjects[currentProjectIndex].liveUrl && (
+                            <Button
+                              variant="outlined"
+                              startIcon={<Launch />}
+                              component="a"
+                              href={
+                                filteredProjects[currentProjectIndex].liveUrl
+                              }
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              sx={{
+                                borderRadius: 2,
+                                textTransform: "none",
+                                fontWeight: 600,
+                                px: 3,
+                                py: 1.5,
+                              }}
+                            >
+                              Live Demo
+                            </Button>
+                          )}
+                        </Box>
+                      </CardContent>
+                    </Box>
                   </Card>
                 </motion.div>
-              ))}
+              </AnimatePresence>
+
+              {/* Pagination Dots */}
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  mt: 4,
+                  gap: 1,
+                }}
+              >
+                {filteredProjects.map((_, index) => (
+                  <IconButton
+                    key={index}
+                    onClick={() => goToProject(index)}
+                    sx={{
+                      p: 0.5,
+                      color:
+                        index === currentProjectIndex
+                          ? theme.palette.primary.main
+                          : theme.palette.text.disabled,
+                    }}
+                  >
+                    {index === currentProjectIndex ? (
+                      <FiberManualRecord sx={{ fontSize: 12 }} />
+                    ) : (
+                      <FiberManualRecordOutlined sx={{ fontSize: 12 }} />
+                    )}
+                  </IconButton>
+                ))}
+              </Box>
+
+              {/* Mobile Navigation */}
+              <Box
+                sx={{
+                  display: { xs: "flex", lg: "none" },
+                  justifyContent: "space-between",
+                  mt: 3,
+                  px: 2,
+                }}
+              >
+                <Button
+                  onClick={prevProject}
+                  startIcon={<ArrowBackIos />}
+                  variant="outlined"
+                  sx={{ borderRadius: 2 }}
+                >
+                  Previous
+                </Button>
+                <Button
+                  onClick={nextProject}
+                  endIcon={<ArrowForwardIos />}
+                  variant="outlined"
+                  sx={{ borderRadius: 2 }}
+                >
+                  Next
+                </Button>
+              </Box>
             </Box>
           </motion.div>
-        </AnimatePresence>
+        )}
 
         {/* GitHub Repositories Section */}
         {githubRepos.length > 0 && (
@@ -510,9 +544,8 @@ const Projects: React.FC = () => {
                 color: "text.primary",
               }}
             >
-              Recent GitHub Activity
+              Latest GitHub Repositories
             </Typography>
-
             <Box
               sx={{
                 display: "grid",
@@ -531,18 +564,19 @@ const Projects: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ y: -5 }}
                 >
                   <Card
                     sx={{
                       height: "100%",
-                      background: theme.palette.background.paper,
+                      background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
+                      backdropFilter: "blur(10px)",
                       border: `1px solid ${theme.palette.divider}`,
                       borderRadius: 2,
                       transition: "all 0.3s ease",
                       "&:hover": {
+                        boxShadow: `0 10px 30px ${theme.palette.primary.main}20`,
                         borderColor: theme.palette.primary.main,
-                        boxShadow: `0 8px 25px ${theme.palette.primary.main}15`,
                       },
                     }}
                   >
@@ -550,7 +584,7 @@ const Projects: React.FC = () => {
                       <Box
                         sx={{
                           display: "flex",
-                          alignItems: "start",
+                          alignItems: "center",
                           justifyContent: "space-between",
                           mb: 2,
                         }}
@@ -558,40 +592,27 @@ const Projects: React.FC = () => {
                         <Typography
                           variant="h6"
                           component="h4"
-                          sx={{
-                            fontWeight: 600,
-                            color: "text.primary",
-                            fontSize: "1rem",
-                          }}
+                          sx={{ fontWeight: 600, color: "text.primary" }}
                         >
                           {repo.name}
                         </Typography>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 0.5,
-                          }}
-                        >
-                          <Star fontSize="small" color="secondary" />
-                          <Typography variant="caption" color="text.secondary">
+                        <Box sx={{ display: "flex", alignItems: "center" }}>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={{ mr: 1 }}
+                          >
                             {repo.stargazers_count}
                           </Typography>
                         </Box>
                       </Box>
-
                       <Typography
                         variant="body2"
                         color="text.secondary"
-                        sx={{
-                          mb: 2,
-                          lineHeight: 1.5,
-                          minHeight: "40px",
-                        }}
+                        sx={{ mb: 2, lineHeight: 1.6 }}
                       >
                         {repo.description || "No description available"}
                       </Typography>
-
                       <Box
                         sx={{
                           display: "flex",
@@ -603,18 +624,18 @@ const Projects: React.FC = () => {
                           label={repo.language || "Unknown"}
                           size="small"
                           sx={{
-                            backgroundColor: `${theme.palette.secondary.main}15`,
-                            color: theme.palette.secondary.main,
+                            backgroundColor: `${theme.palette.primary.main}15`,
+                            color: theme.palette.primary.main,
+                            fontWeight: 500,
                           }}
                         />
-
                         <IconButton
                           component="a"
                           href={repo.html_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          color="primary"
                           size="small"
+                          sx={{ color: "text.secondary" }}
                         >
                           <GitHub />
                         </IconButton>
