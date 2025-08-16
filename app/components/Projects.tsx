@@ -259,7 +259,8 @@ const Projects: React.FC = () => {
                 >
                   <Card
                     sx={{
-                      height: { xs: "auto", lg: 500 },
+                      minHeight: { xs: "auto", lg: 500 },
+                      maxHeight: { xs: "auto", lg: 600 },
                       background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
                       backdropFilter: "blur(10px)",
                       border: `1px solid ${theme.palette.divider}`,
@@ -276,6 +277,10 @@ const Projects: React.FC = () => {
                         height: { xs: 250, lg: "100%" },
                         position: "relative",
                         overflow: "hidden",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        backgroundColor: "grey.100",
                       }}
                     >
                       <Box
@@ -285,11 +290,15 @@ const Projects: React.FC = () => {
                         sx={{
                           width: "100%",
                           height: "100%",
-                          objectFit: "cover",
+                          objectFit: "contain",
+                          objectPosition: "center",
                           transition: "transform 0.3s ease",
                           "&:hover": {
                             transform: "scale(1.05)",
                           },
+                        }}
+                        onError={(e) => {
+                          e.currentTarget.style.objectFit = "cover";
                         }}
                       />
                     </Box>
@@ -308,6 +317,14 @@ const Projects: React.FC = () => {
                           p: 4,
                           display: "flex",
                           flexDirection: "column",
+                          overflow: "auto",
+                          maxHeight: { xs: "auto", lg: "100%" },
+                          // Hide scrollbar but keep functionality
+                          "&::-webkit-scrollbar": {
+                            display: "none",
+                          },
+                          msOverflowStyle: "none",
+                          scrollbarWidth: "none",
                         }}
                       >
                         <Box
@@ -356,7 +373,20 @@ const Projects: React.FC = () => {
                           Project Overview
                         </Typography>
 
-                        <Box sx={{ mb: 4, flex: 1 }}>
+                        <Box
+                          sx={{
+                            mb: 4,
+                            flex: 1,
+                            overflow: "auto",
+                            maxHeight: "200px",
+                            // Hide scrollbar but keep functionality
+                            "&::-webkit-scrollbar": {
+                              display: "none",
+                            },
+                            msOverflowStyle: "none",
+                            scrollbarWidth: "none",
+                          }}
+                        >
                           <Typography
                             variant="body1"
                             color="text.secondary"
@@ -377,7 +407,12 @@ const Projects: React.FC = () => {
                                 component="li"
                                 variant="body2"
                                 color="text.secondary"
-                                sx={{ mb: 1, lineHeight: 1.6 }}
+                                sx={{
+                                  mb: 1,
+                                  lineHeight: 1.6,
+                                  wordWrap: "break-word",
+                                  overflowWrap: "break-word",
+                                }}
                               >
                                 {point}
                               </Typography>

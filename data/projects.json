@@ -1,73 +1,44 @@
 [
   {
     "id": "1",
-    "title": "Portfolio Website",
+    "title": "Grape AI",
     "description": [
-      "Modern, responsive portfolio website built with Next.js and TypeScript",
-      "Implemented dark/light mode toggle with smooth animations",
-      "Dynamic content management system using JSON files",
-      "Integrated Framer Motion for engaging user interactions",
-      "Optimized for performance and accessibility across all devices"
+      "Developed an mobile application where farmer’s can gain detailed insights about the pest that can occur based on given soil conditions",
+      "Backend is powered by Fastapi deployed on Azure",
+      "The application uses trained model to predict pest and gives detailed explaination using gemini llm.",
+      "Data visualization with interactive charts and graphs",
+      "The first version is launced the Google Playstore using eas services."
     ],
-    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=portfolio",
-    "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    "category": "Web Development",
-    "year": "2025",
-    "githubUrl": "https://github.com/Vignesh31-sk/portfolio",
-    "liveUrl": "https://vignesh-portfolio.vercel.app",
+    "image": "https://play-lh.googleusercontent.com/V_IU9zytfnT_z2pRn7bZ0IEyeTT8Wid2b7CXHIwMs5zcNRygQ5EwhBXf_xMA2al4iwY=w5120-h2880-rw",
+    "techStack": [
+      "Docker",
+      "Python",
+      "React Native",
+      "Supabase",
+      "Expo",
+      "Fastapi",
+      "Langchain"
+    ],
+    "category": "App Development",
+    "year": "2024",
+    "githubUrl": "https://github.com/Gowthamnitro5/grape-ai-sucessfull.git",
     "featured": true
   },
   {
     "id": "2",
-    "title": "AI Chat Application",
+    "title": "Home-server",
     "description": [
-      "Intelligent chatbot application using Langchain and OpenAI APIs",
-      "Implemented context-aware responses and conversation memory",
-      "Built scalable backend architecture with Django REST framework",
-      "Developed responsive frontend using React with real-time messaging",
-      "Integrated advanced NLP capabilities for enhanced user experience"
+      "Self-hosted home server for media streaming , file storage and multi-purpose applications",
+      "Built with Docker containers for easy deployment",
+      "Integrated with Nextcloud for file synchronization and sharing",
+      "Implemented Tailscale VPN for secure remote access with custom DNS",
+      "Reverse Proxy setup with Traefik for managing multiple services"
     ],
-    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=ai-chat",
-    "techStack": ["Python", "Langchain", "OpenAI", "Django", "React"],
-    "category": "AI/ML",
-    "year": "2024",
-    "githubUrl": "https://github.com/Vignesh31-sk/ai-chat-app",
-    "featured": true
-  },
-  {
-    "id": "3",
-    "title": "E-commerce Backend API",
-    "description": [
-      "RESTful API for e-commerce platform using Java Spring Boot",
-      "Implemented secure authentication and authorization system",
-      "Developed payment processing integration with multiple gateways",
-      "Built comprehensive inventory management system",
-      "Optimized database queries and implemented caching for performance",
-      "Containerized application using Docker for scalable deployment"
-    ],
-    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=ecommerce",
-    "techStack": ["Java", "Spring Boot", "MySQL", "Docker"],
-    "category": "Backend",
-    "year": "2024",
-    "githubUrl": "https://github.com/Vignesh31-sk/ecommerce-api",
-    "featured": false
-  },
-  {
-    "id": "4",
-    "title": "Data Analytics Dashboard",
-    "description": [
-      "Interactive dashboard for data visualization and analytics",
-      "Real-time data updates with WebSocket connections",
-      "Multiple chart types including line, bar, pie, and scatter plots",
-      "Advanced filtering and data export capabilities",
-      "Responsive design optimized for desktop and mobile devices",
-      "Integrated with PostgreSQL for efficient data management"
-    ],
-    "image": "https://random-image-pepebigotes.vercel.app/api/random-image?seed=dashboard",
-    "techStack": ["Python", "Django", "Chart.js", "PostgreSQL"],
-    "category": "Data Analytics",
-    "year": "2023",
-    "githubUrl": "https://github.com/Vignesh31-sk/analytics-dashboard",
+    "image": "https://defencedev.com/wp-content/uploads/2024/01/nextcloud-1.jpg",
+    "techStack": ["Docker", "Nextcloud", "Tailscale", "Linux", "Traefik"],
+    "category": "DevOps",
+    "year": "2025",
+    "githubUrl": "https://github.com/Vignesh31-sk/home-server",
     "featured": false
   }
 ]

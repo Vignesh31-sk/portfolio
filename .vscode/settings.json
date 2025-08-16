@@ -1,0 +1,10 @@
+// {
+//     "github.copilot.advanced": {
+//         "ignore": [
+//             "data/**",
+//             "public/**",
+//             "src/**",
+//             "*.json"
+//         ]
+//     }
+// }

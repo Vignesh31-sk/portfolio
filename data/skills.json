@@ -1,22 +1,22 @@
 {
   "languages": [
-    { "name": "C", "level": "Advanced", "icon": "SiC" },
-    { "name": "Java", "level": "Advanced", "icon": "FaJava" },
-    { "name": "SQL", "level": "Intermediate", "icon": "SiMysql" },
-    { "name": "JavaScript", "level": "Advanced", "icon": "SiJavascript" },
-    { "name": "TypeScript", "level": "Advanced", "icon": "SiTypescript" },
-    { "name": "Python", "level": "Expert", "icon": "SiPython" }
+    { "name": "C", "level": "Intermediate", "icon": "SiC" },
+    { "name": "Java", "level": "Intermediate", "icon": "FaJava" },
+    { "name": "SQL", "level": "Beginner", "icon": "SiMysql" },
+    { "name": "JavaScript", "level": "Beginner", "icon": "SiJavascript" },
+    { "name": "TypeScript", "level": "Beginner", "icon": "SiTypescript" },
+    { "name": "Python", "level": "Intermediate", "icon": "SiPython" }
   ],
   "tools": [
     { "name": "Docker", "level": "Intermediate", "icon": "SiDocker" },
     { "name": "Langsmith", "level": "Intermediate", "icon": "SiOpenai" },
-    { "name": "Git", "level": "Advanced", "icon": "SiGit" }
+    { "name": "Git", "level": "Intermediate", "icon": "SiGit" }
   ],
   "frameworks": [
     { "name": "Appwrite", "level": "Intermediate", "icon": "SiAppwrite" },
-    { "name": "Django", "level": "Advanced", "icon": "SiDjango" },
-    { "name": "Next.js", "level": "Advanced", "icon": "SiNextdotjs" },
+    { "name": "Django", "level": "Intermediate", "icon": "SiDjango" },
+    { "name": "Next.js", "level": "Beginner", "icon": "SiNextdotjs" },
     { "name": "Supabase", "level": "Intermediate", "icon": "SiSupabase" },
-    { "name": "Langchain", "level": "Advanced", "icon": "SiOpenai" }
+    { "name": "Langchain", "level": "Intermediate", "icon": "SiOpenai" }
   ]
 }

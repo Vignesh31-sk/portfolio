@@ -5,25 +5,16 @@
     "role": "Technical Core Member",
     "duration": "2022 - Present",
     "description": "Active member of the open source community, contributing to various projects and organizing technical events.",
-    "impact": "Mentored 20+ students in open source contributions",
-    "type": "Technical Community"
+    "impact": "Planned and executed multiple successful events.",
+    "type": "Technical Club"
   },
   {
     "id": "2",
-    "organization": "GLUG (GNU/Linux Users Group)",
-    "role": "Technical Core Member",
-    "duration": "2022 - Present",
+    "organization": "GLUG & Robotics",
+    "role": "Core Member",
+    "duration": "2022 - 2024",
     "description": "Promoting Linux and open source technologies through workshops and community events.",
-    "impact": "Conducted 15+ workshops on Linux and open source tools",
-    "type": "Technical Community"
-  },
-  {
-    "id": "3",
-    "organization": "Robotics Club",
-    "role": "Technical Core Member",
-    "duration": "2021 - 2023",
-    "description": "Involved in robotics projects and competitions, focusing on programming and system integration.",
-    "impact": "Led team of 8 members in inter-college robotics competition",
+    "impact": "Conducted tech-focused workshops and events.",
     "type": "Technical Club"
   }
 ]
